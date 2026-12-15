@@ -82,6 +82,7 @@ instead of the blue being darkened.
 | `control_hover` | `#DDDDE1` | `#36363C` | Hover fill on neutral controls |
 | `control_active` | `#D1D1D6` | `#404047` | Pressed fill on neutral controls |
 | `control_disabled` | `#F1F1F3` | `#222226` | Disabled control fill |
+| `control_selected` | `#FFFFFF` | `#45454D` | The active tab and the selected segment, lighter than the `control` track in both themes |
 | `row_hover` | `#E8E8EB` | `#2A2A2F` | Hover on sidebar rows, menu items, checkable toggles, pane headers |
 | `focus_ring` | `accent` | `accent` | 2 px focus ring |
 
@@ -220,9 +221,9 @@ on a quiet button without a fill.
   checked `accent_tint` fill with `accent_text`. Used for filters, inspector toggles and standalone formatting
   buttons such as bold and italic. Standalone buttons and toggles are rounded rectangles; only grouped controls
   keep the pill shape.
-- **Segmented view switcher**: a `control` pill track with 2 px inset. The selected segment is a pill with `card`
-  fill, 1 px `border` and `text`; unselected segments use `secondary_text`. On the bar it becomes the bar-toggle
-  variant: transparent at rest, `bar_active` overlay when selected.
+- **Segmented view switcher**: a `control` pill track with 2 px inset. The selected segment is a pill with
+  `control_selected` fill, 1 px `border` and `text`; unselected segments use `secondary_text`. On the bar it becomes
+  the bar-toggle variant: transparent at rest, `bar_active` overlay when selected.
 
 ### Checkbox and radio
 
@@ -245,9 +246,9 @@ sits centered inside it with 2 px of vertical breathing room, so tabs float betw
 are 28 tall with radius `radius.control` and horizontal padding 14.
 
 - Inactive: transparent, `secondary_text`.
-- Hover: `row_hover`.
-- Active: `card` fill with a 1 px `border` and `text`; no accent text or underline.
-- Close ×: 16 px, shown on hover and on the active tab, in a small circular `row_hover` fill.
+- Hover: `control_hover`, since `row_hover` can't be told from the track.
+- Active: `control_selected` fill with a 1 px `border` and `text`; no accent text or underline.
+- Close ×: 16 px, shown on hover and on the active tab, with a small circular `control` fill when pointed at.
 - Unsaved dot: 6 px, `accent`, on any dirty tab, active or inactive.
 
 Tabs are allowed directly on `window` as well as on `view`, using the same fill treatment.
