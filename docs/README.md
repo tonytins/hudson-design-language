@@ -83,7 +83,7 @@ instead of the blue being darkened.
 | `control_active` | `#D1D1D6` | `#47474E` | Pressed fill on neutral controls |
 | `control_disabled` | `#F1F1F3` | `#222226` | Disabled control fill |
 | `control_selected` | `#FFFFFF` | `#505058` | The active tab and the selected segment, lighter than the `control` track in both themes |
-| `row_hover` | `#E8E8EB` | `#2A2A2F` | Hover on sidebar rows, menu items, checkable toggles, pane headers |
+| `row_hover` | `#E8E8EB` | `#34343A` | Hover on sidebar rows, menu items, checkable toggles, pane headers |
 | `focus_ring` | `accent` | `accent` | 2 px focus ring |
 
 ### Feedback
