@@ -50,20 +50,25 @@ state, including when it flips dark on a light brand bar.
 | `text` | `#1C1C1E` | `#F2F2F4` | Primary content |
 | `secondary_text` | `#5C5C61` | `#A8A8AF` | Metadata, pane header details, helper text, inactive tabs |
 | `disabled_text` | `#9A9AA0` | `#6E6E75` | Disabled controls and unavailable actions |
-| `link` | `accent` | `accent` | Links, underlined or accent-tinted per platform |
+| `link` | `accent_text` | `accent_text` | Links, underlined or accent-tinted per platform |
 
 ### Accent
 
 The default accent is `#2F7BE0`. Applications use the system accent where the OS exposes one, falling back to this
-blue when it does not or when the application pins the default. `accent_hover` and `accent_active` are lightness
-shifts of the base accent; `accent_fg` is chosen by luminance so it stays legible on any accent.
+blue when it does not or when the application pins the default. `accent_hover` and `accent_active` darken the base
+accent in both themes, so `accent_fg` gains contrast as a control is used; `accent_fg` is chosen by luminance so it
+stays legible on any accent.
+
+`accent` is for fills, outlines and marks. Accent-colored text uses `accent_text`, the accent darkened in light and
+lightened in dark until it reaches 4.5 to 1 on every surface, on `control` and `row_hover`, and on `accent_tint`.
 
 | Role | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `accent` | `#2F7BE0` | `#2F7BE0` | Sidebar selection, suggested buttons, focus ring, checked switches |
-| `accent_hover` | `#2568C7` | `#4A8FE9` | Hover on accent fills |
-| `accent_active` | `#1D57AB` | `#63A2F2` | Pressed accent fills |
+| `accent_hover` | `#2568C7` | `#2568C7` | Hover on accent fills |
+| `accent_active` | `#1D57AB` | `#1D57AB` | Pressed accent fills |
 | `accent_fg` | `#FFFFFF` | `#FFFFFF` | Content on accent fills |
+| `accent_text` | `#1D57AB` | `#7DB2F5` | Accent-colored text and icons: links, checked toggle labels |
 | `accent_tint` | accent at ~12% over surface | accent at ~22% over surface | Low-emphasis checked state on checkable toggles |
 
 Small caption text does not sit on accent fills; the base blue stays at `#2F7BE0` and captions move off the fill
@@ -86,11 +91,16 @@ Base tones from the Adwaita palette. `_tint` is the base at ~12% over the surfac
 
 | Role | Light | Dark | Foreground |
 | --- | --- | --- | --- |
-| `success` | `#2EC27E` | `#26A269` | `#FFFFFF` |
+| `success` | `#2EC27E` | `#26A269` | `#1C1C1E` |
 | `warning` | `#E5A50A` | `#CD9309` | `#1C1C1E` |
 | `error` | `#E01B24` | `#C01C28` | `#FFFFFF` |
 
-Each has a `_fg` for content on the fill and a `_tint` for banners and inline messages.
+Each has a `_fg` for content on the fill and a `_tint` for banners and inline messages. The base tones are fills and
+marks, not text colors: a message on a tint uses `text`, and error-colored text uses its own role.
+
+| Role | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `error_text` | `#B01822` | `#FF7B63` | Error messages, the invalid outline, quiet destructive actions |
 
 ### Elevation
 
@@ -199,7 +209,7 @@ at the same height. Disabled buttons use `control_disabled` with `disabled_text`
 | Quiet | transparent → `row_hover` → `control_active` | `text` or `secondary_text` | Pane headers, inline row actions, dense toolbars |
 
 Suggested buttons may appear as often as a dialog or form warrants. Prefer quieter controls where an action is not
-primary, but the limit is advisory. Destructive text actions that are not the final confirmation use `error` text
+primary, but the limit is advisory. Destructive text actions that are not the final confirmation use `error_text`
 on a quiet button without a fill.
 
 ### Toggles and segmented views
@@ -207,7 +217,7 @@ on a quiet button without a fill.
 - **Switch**: track 40×22, thumb 18, `radius.pill`. Off `control`, on `accent`, hover lifts the fill one step,
   disabled `control_disabled`. The thumb slides over `motion.normal`.
 - **Checkable toggle**: height 32 (28 compact), `radius.control`, padding 12. Rest transparent, hover `row_hover`,
-  checked `accent_tint` fill with `accent` text. Used for filters, inspector toggles and standalone formatting
+  checked `accent_tint` fill with `accent_text`. Used for filters, inspector toggles and standalone formatting
   buttons such as bold and italic. Standalone buttons and toggles are rounded rectangles; only grouped controls
   keep the pill shape.
 - **Segmented view switcher**: a `control` pill track with 2 px inset. The selected segment is a pill with `card`
@@ -224,8 +234,8 @@ outline to `accent`. The label row is part of the hit area, minimum 24 tall.
 
 Fill `view` with a 1 px `border` outline, radius `radius.small`, height 32, horizontal padding 8, `type.body`.
 Placeholder uses `secondary_text`. Hover border is `border_strong`; focus shows an `accent` border plus a 2 px
-`focus_ring` outside. Disabled uses `control_disabled` with `disabled_text`. Invalid shows an `error` border and an
-inline message below in `error` at `type.caption`, without a fill wash. There is no pill exception for search
+`focus_ring` outside. Disabled uses `control_disabled` with `disabled_text`. Invalid shows an `error_text` border and
+an inline message below in `error_text` at `type.caption`, without a fill wash. There is no pill exception for search
 entries. A select or menu button looks like a standard button with a trailing chevron and opens a menu.
 
 ### Tabs

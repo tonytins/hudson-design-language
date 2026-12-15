@@ -84,6 +84,7 @@
     --accent-hover: #2568C7;
     --accent-active: #1D57AB;
     --accent-fg: #FFFFFF;
+    --accent-text: #1D57AB;
     --window: #EFEFF1;
     --view: #FAFAFB;
     --card: #FFFFFF;
@@ -531,6 +532,8 @@
   .pill-toggle {
     height: 28px;
     min-width: 28px;
+    border: 0;
+    background: transparent;
     border-radius: 6px;
     padding: 0 10px;
     display: inline-flex;
@@ -544,7 +547,7 @@
   .pill-toggle:hover { background: var(--row-hover); }
   .pill-toggle.checked {
     background: var(--accent-tint);
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .field-inline {
     display: inline-flex;
@@ -813,10 +816,10 @@
   var mock = document.getElementById('mock');
   var note = document.getElementById('mockNote');
   var accents = {
-    blue:   { base: '#2F7BE0', hl: '#2568C7', ha: '#1D57AB', dh: '#4A8FE9', da: '#63A2F2', fg: '#FFFFFF' },
-    teal:   { base: '#0E8C8C', hl: '#0B7575', ha: '#096060', dh: '#23A6A6', da: '#3CBCBC', fg: '#FFFFFF' },
-    indigo: { base: '#5B5BD6', hl: '#4A4AB8', ha: '#3B3B99', dh: '#7272E3', da: '#8C8CF0', fg: '#FFFFFF' },
-    amber:  { base: '#A85C08', hl: '#8F4D05', ha: '#753F04', dh: '#C4731A', da: '#D98530', fg: '#FFFFFF' }
+    blue:   { base: '#2F7BE0', hover: '#2568C7', active: '#1D57AB', textLight: '#1D57AB', textDark: '#7DB2F5', fg: '#FFFFFF' },
+    teal:   { base: '#0E8C8C', hover: '#0B7575', active: '#096060', textLight: '#096060', textDark: '#3CBCBC', fg: '#FFFFFF' },
+    indigo: { base: '#5B5BD6', hover: '#4A4AB8', active: '#3B3B99', textLight: '#4A4AB8', textDark: '#A3A3F5', fg: '#FFFFFF' },
+    amber:  { base: '#A85C08', hover: '#8F4D05', active: '#753F04', textLight: '#8F4D05', textDark: '#E39A50', fg: '#FFFFFF' }
   };
   var notes = {
     branded: 'Branded bar: bar_bg set to the accent, active tab neutral, unsaved dot on accent, sidebar selection in strong accent.',
@@ -829,13 +832,9 @@
   function applyAccent() {
     var a = accents[currentAccent];
     mock.style.setProperty('--accent', a.base);
-    if (currentTheme === 'light') {
-      mock.style.setProperty('--accent-hover', a.hl);
-      mock.style.setProperty('--accent-active', a.ha);
-    } else {
-      mock.style.setProperty('--accent-hover', a.dh);
-      mock.style.setProperty('--accent-active', a.da);
-    }
+    mock.style.setProperty('--accent-hover', a.hover);
+    mock.style.setProperty('--accent-active', a.active);
+    mock.style.setProperty('--accent-text', currentTheme === 'light' ? a.textLight : a.textDark);
     mock.style.setProperty('--accent-fg', a.fg);
   }
 
