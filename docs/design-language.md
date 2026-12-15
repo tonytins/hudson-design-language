@@ -1,4 +1,4 @@
-# Design language
+# Hudson
 
 A cross-platform desktop design language for thin, tool-like applications: one window, a unified title bar and
 toolbar, a side panel, a utility pane, and a status bar. It defines named color roles, a fixed token scale, and a

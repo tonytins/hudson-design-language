@@ -3,33 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bark design language mockup</title>
+<title>Hudson design language mockup</title>
 <style>
-  .bdl-root {
+  .hudson-root {
     display: flex;
     flex-direction: column;
     gap: 12px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", "Adwaita Sans", Cantarell, system-ui, sans-serif;
   }
 
-  .bdl-controls {
+  .hudson-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px 16px;
     font-size: 13px;
   }
-  .bdl-controls .group {
+  .hudson-controls .group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
   }
-  .bdl-controls .label {
+  .hudson-controls .label {
     color: var(--muted-foreground, #737373);
     margin-right: 2px;
   }
-  .bdl-btn {
+  .hudson-btn {
     appearance: none;
     border: 1px solid var(--border, #e5e5e5);
     background: var(--background, #fff);
@@ -44,19 +44,19 @@
     align-items: center;
     gap: 6px;
   }
-  .bdl-btn:hover {
+  .hudson-btn:hover {
     background: var(--muted, #f5f5f5);
   }
-  .bdl-btn[aria-pressed="true"] {
+  .hudson-btn[aria-pressed="true"] {
     background: var(--primary, #2563eb);
     color: var(--primary-foreground, #fff);
     border-color: transparent;
   }
-  .bdl-btn:focus-visible {
+  .hudson-btn:focus-visible {
     outline: 2px solid var(--ring, #2563eb);
     outline-offset: 2px;
   }
-  .bdl-swatch {
+  .hudson-swatch {
     width: 24px;
     height: 24px;
     border-radius: 50%;
@@ -65,13 +65,13 @@
     cursor: pointer;
     outline-offset: 2px;
   }
-  .bdl-swatch[aria-pressed="true"] {
+  .hudson-swatch[aria-pressed="true"] {
     box-shadow: 0 0 0 2px var(--background, #fff), 0 0 0 4px var(--foreground, #171717);
   }
-  .bdl-swatch:focus-visible {
+  .hudson-swatch:focus-visible {
     outline: 2px solid var(--ring, #2563eb);
   }
-  .bdl-note {
+  .hudson-note {
     margin: 0;
     font-size: 12px;
     color: var(--muted-foreground, #737373);
@@ -592,28 +592,28 @@
 </style>
 </head>
 <body>
-<div class="bdl-root">
-  <div class="bdl-controls" role="group" aria-label="Mockup controls">
+<div class="hudson-root">
+  <div class="hudson-controls" role="group" aria-label="Mockup controls">
     <div class="group" role="group" aria-label="Variation">
       <span class="label">Variation</span>
-      <button class="bdl-btn" data-var="branded" aria-pressed="true">Branded bar</button>
-      <button class="bdl-btn" data-var="neutral" aria-pressed="false">Neutral bar</button>
-      <button class="bdl-btn" data-var="narrow" aria-pressed="false">Narrow window</button>
+      <button class="hudson-btn" data-var="branded" aria-pressed="true">Branded bar</button>
+      <button class="hudson-btn" data-var="neutral" aria-pressed="false">Neutral bar</button>
+      <button class="hudson-btn" data-var="narrow" aria-pressed="false">Narrow window</button>
     </div>
     <div class="group" role="group" aria-label="Accent">
       <span class="label">Accent</span>
-      <button class="bdl-swatch" data-accent="blue" aria-pressed="true" aria-label="Blue accent" style="background:#2F7BE0"></button>
-      <button class="bdl-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal accent" style="background:#0E8C8C"></button>
-      <button class="bdl-swatch" data-accent="indigo" aria-pressed="false" aria-label="Indigo accent" style="background:#5B5BD6"></button>
-      <button class="bdl-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber accent" style="background:#A85C08"></button>
+      <button class="hudson-swatch" data-accent="blue" aria-pressed="true" aria-label="Blue accent" style="background:#2F7BE0"></button>
+      <button class="hudson-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal accent" style="background:#0E8C8C"></button>
+      <button class="hudson-swatch" data-accent="indigo" aria-pressed="false" aria-label="Indigo accent" style="background:#5B5BD6"></button>
+      <button class="hudson-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber accent" style="background:#A85C08"></button>
     </div>
     <div class="group" role="group" aria-label="Mock theme">
       <span class="label">Mock theme</span>
-      <button class="bdl-btn" id="themeLight" aria-pressed="true">Light</button>
-      <button class="bdl-btn" id="themeDark" aria-pressed="false">Dark</button>
+      <button class="hudson-btn" id="themeLight" aria-pressed="true">Light</button>
+      <button class="hudson-btn" id="themeDark" aria-pressed="false">Dark</button>
     </div>
   </div>
-  <p class="bdl-note" id="mockNote">Branded bar: bar_bg set to the accent, active tab pill neutral, unsaved dot on accent, sidebar selection in strong accent.</p>
+  <p class="hudson-note" id="mockNote">Branded bar: bar_bg set to the accent, active tab pill neutral, unsaved dot on accent, sidebar selection in strong accent.</p>
 
   <div class="mock" id="mock" data-variation="branded" data-theme="light">
     <!-- Unified title bar / toolbar -->
@@ -839,22 +839,22 @@
     mock.style.setProperty('--accent-fg', a.fg);
   }
 
-  document.querySelectorAll('.bdl-btn[data-var]').forEach(function (b) {
+  document.querySelectorAll('.hudson-btn[data-var]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-var');
       mock.setAttribute('data-variation', v);
       note.textContent = notes[v];
-      document.querySelectorAll('.bdl-btn[data-var]').forEach(function (o) {
+      document.querySelectorAll('.hudson-btn[data-var]').forEach(function (o) {
         o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
       });
     });
   });
 
-  document.querySelectorAll('.bdl-swatch').forEach(function (b) {
+  document.querySelectorAll('.hudson-swatch').forEach(function (b) {
     b.addEventListener('click', function () {
       currentAccent = b.getAttribute('data-accent');
       applyAccent();
-      document.querySelectorAll('.bdl-swatch').forEach(function (o) {
+      document.querySelectorAll('.hudson-swatch').forEach(function (o) {
         o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
       });
     });
