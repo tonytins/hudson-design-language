@@ -78,11 +78,11 @@ instead of the blue being darkened.
 
 | Role | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `control` | `#E7E7EA` | `#2C2C31` | Neutral button and switch-track fill, segmented track |
-| `control_hover` | `#DDDDE1` | `#36363C` | Hover fill on neutral controls |
-| `control_active` | `#D1D1D6` | `#404047` | Pressed fill on neutral controls |
+| `control` | `#E7E7EA` | `#36363C` | Neutral button and switch-track fill, segmented track |
+| `control_hover` | `#DDDDE1` | `#3D3D44` | Hover fill on neutral controls |
+| `control_active` | `#D1D1D6` | `#47474E` | Pressed fill on neutral controls |
 | `control_disabled` | `#F1F1F3` | `#222226` | Disabled control fill |
-| `control_selected` | `#FFFFFF` | `#45454D` | The active tab and the selected segment, lighter than the `control` track in both themes |
+| `control_selected` | `#FFFFFF` | `#505058` | The active tab and the selected segment, lighter than the `control` track in both themes |
 | `row_hover` | `#E8E8EB` | `#2A2A2F` | Hover on sidebar rows, menu items, checkable toggles, pane headers |
 | `focus_ring` | `accent` | `accent` | 2 px focus ring |
 
