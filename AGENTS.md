@@ -62,6 +62,18 @@ scales, window anatomy, and components. Changes to the language go there first.
 a browser to check light and dark palettes, branded and neutral bars, the narrow-window layout, and alternate
 accents against the token definitions.
 
+
+### Visual Checks
+
+If DistroBox, Docker, or Apple Container are available, run visual checks on within a container, on a display number that's free.
+
+```sh
+Xvfb :99 -screen 0 1280x800x24 -nolisten tcp &
+export DISPLAY=:99
+```
+
+If none of these environments are available, stop and say so.
+
 ## Code and Tests
 
 <!--- Later -->
