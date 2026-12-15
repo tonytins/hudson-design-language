@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bark design language mockup</title>
+<style>
+  .bdl-root {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", "Adwaita Sans", Cantarell, system-ui, sans-serif;
+  }
+
+  .bdl-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    font-size: 13px;
+  }
+  .bdl-controls .group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .bdl-controls .label {
+    color: var(--muted-foreground, #737373);
+    margin-right: 2px;
+  }
+  .bdl-btn {
+    appearance: none;
+    border: 1px solid var(--border, #e5e5e5);
+    background: var(--background, #fff);
+    color: var(--foreground, #171717);
+    border-radius: var(--radius, 8px);
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.2;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bdl-btn:hover {
+    background: var(--muted, #f5f5f5);
+  }
+  .bdl-btn[aria-pressed="true"] {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #fff);
+    border-color: transparent;
+  }
+  .bdl-btn:focus-visible {
+    outline: 2px solid var(--ring, #2563eb);
+    outline-offset: 2px;
+  }
+  .bdl-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    padding: 0;
+    border: 2px solid transparent;
+    cursor: pointer;
+    outline-offset: 2px;
+  }
+  .bdl-swatch[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px var(--background, #fff), 0 0 0 4px var(--foreground, #171717);
+  }
+  .bdl-swatch:focus-visible {
+    outline: 2px solid var(--ring, #2563eb);
+  }
+  .bdl-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted-foreground, #737373);
+  }
+
+  /* ---------- Mock window tokens ---------- */
+  .mock {
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", "Adwaita Sans", Cantarell, system-ui, sans-serif;
+    --accent: #2F7BE0;
+    --accent-hover: #2568C7;
+    --accent-active: #1D57AB;
+    --accent-fg: #FFFFFF;
+    --window: #EFEFF1;
+    --view: #FAFAFB;
+    --card: #FFFFFF;
+    --border: #DCDCE0;
+    --border-strong: #B9B9BF;
+    --text: #1C1C1E;
+    --secondary: #5C5C61;
+    --disabled: #9A9AA0;
+    --control: #E7E7EA;
+    --control-hover: #DDDDE1;
+    --control-active: #D1D1D6;
+    --control-disabled: #F1F1F3;
+    --row-hover: #E8E8EB;
+    --bar-bg-neutral: #E4E4E8;
+    --bar-fg-neutral: #1C1C1E;
+    --tint-pct: 12%;
+    --bar-bg: var(--accent);
+    --bar-fg: var(--accent-fg);
+    --bar-hover: color-mix(in srgb, var(--bar-fg) 8%, transparent);
+    --bar-active: color-mix(in srgb, var(--bar-fg) 14%, transparent);
+    --bar-divider: color-mix(in srgb, var(--bar-fg) 20%, transparent);
+    --accent-tint: color-mix(in srgb, var(--accent) var(--tint-pct), transparent);
+    --error: #E01B24;
+    --warning: #E5A50A;
+    --success: #2EC27E;
+    font-family: var(--font);
+    font-size: 13px;
+    color: var(--text);
+    background: var(--view);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 18px 50px rgba(0,0,0,.18);
+    width: 100%;
+    line-height: 1.3;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mock[data-theme="dark"] {
+    --window: #171719;
+    --view: #1E1E21;
+    --card: #27272B;
+    --border: #303036;
+    --border-strong: #48484F;
+    --text: #F2F2F4;
+    --secondary: #A8A8AF;
+    --disabled: #6E6E75;
+    --control: #2C2C31;
+    --control-hover: #36363C;
+    --control-active: #404047;
+    --control-disabled: #222226;
+    --row-hover: #2A2A2F;
+    --bar-bg-neutral: #131315;
+    --bar-fg-neutral: #F2F2F4;
+    --tint-pct: 22%;
+    --error: #C01C28;
+    --warning: #CD9309;
+    --success: #26A269;
+  }
+  .mock[data-variation="branded"] {
+    --bar-bg: var(--accent);
+    --bar-fg: var(--accent-fg);
+  }
+  .mock[data-variation="neutral"] {
+    --bar-bg: var(--bar-bg-neutral);
+    --bar-fg: var(--bar-fg-neutral);
+  }
+  .mock[data-variation="narrow"] {
+    --bar-bg: var(--accent);
+    --bar-fg: var(--accent-fg);
+    width: 680px;
+    max-width: 100%;
+  }
+  .mock[data-variation="narrow"] .pane-utility { display: none; }
+  .mock[data-variation="narrow"] .workspace {
+    grid-template-columns: 184px 1fr;
+  }
+  .mock:not([data-variation="narrow"]) .bar-pane-toggle { display: none; }
+
+  .mock *, .mock *::before, .mock *::after { box-sizing: border-box; }
+  .mock svg { display: block; flex: none; }
+
+  /* ---------- Bar ---------- */
+  .bar {
+    height: 44px;
+    background: var(--bar-bg);
+    color: var(--bar-fg);
+    display: flex;
+    align-items: center;
+    padding: 0 0 0 8px;
+    gap: 2px;
+    user-select: none;
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+  }
+  .bar .grow { flex: 1; }
+  .barbtn {
+    height: 28px;
+    min-width: 28px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: transparent;
+    border: 0;
+    color: var(--bar-fg);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: default;
+  }
+  .barbtn.icon { padding: 4px 7px; }
+  .barbtn:hover { background: var(--bar-hover); }
+  .barbtn:active { background: var(--bar-active); }
+  .barbtn.checked { background: var(--bar-active); }
+  .barbtn:disabled { opacity: .5; background: transparent; }
+  .bar-divider {
+    width: 1px;
+    height: 18px;
+    margin: 0 4px;
+    background: var(--bar-divider);
+    flex: none;
+  }
+  .bar-switcher {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-right: 6px;
+  }
+  .caption-group {
+    display: flex;
+    align-self: stretch;
+    margin-left: 6px;
+  }
+  .caption-btn {
+    width: 46px;
+    border: 0;
+    background: transparent;
+    color: var(--bar-fg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    padding: 0;
+  }
+  .caption-btn:hover { background: var(--bar-hover); }
+  .caption-btn.close:hover { background: #C42B1C; color: #fff; }
+  .mock[data-variation="narrow"] .tool-word { display: none; }
+
+  /* ---------- Workspace ---------- */
+  .workspace {
+    display: grid;
+    grid-template-columns: 208px 1fr 240px;
+    min-height: 470px;
+    background: var(--view);
+  }
+  .pane {
+    background: var(--window);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .pane-side { border-right: 1px solid var(--border); }
+  .pane-utility { border-left: 1px solid var(--border); }
+
+  .pane-header {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    flex: none;
+  }
+  .pane-header .detail {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--secondary);
+  }
+  .pane-header .grow { flex: 1; }
+  .chev {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary);
+    flex: none;
+  }
+  .quiet-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: default;
+  }
+  .quiet-icon:hover { background: var(--row-hover); color: var(--text); }
+
+  /* sidebar rows */
+  .side-list { padding: 4px 8px 8px; display: flex; flex-direction: column; gap: 2px; }
+  .side-section {
+    font-size: 11px;
+    color: var(--secondary);
+    padding: 10px 8px 4px;
+  }
+  .side-row {
+    height: 34px;
+    border-radius: 999px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text);
+    cursor: default;
+  }
+  .side-row svg { color: var(--secondary); }
+  .side-row:hover { background: var(--row-hover); }
+  .side-row.selected {
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 500;
+  }
+  .side-row.selected svg { color: var(--accent-fg); }
+  .side-row.selected:hover { background: var(--accent-hover); }
+  .side-row.selected:active { background: var(--accent-active); }
+
+  /* ---------- Center ---------- */
+  .pane-content { background: var(--view); min-width: 0; display: flex; flex-direction: column; }
+  .tabstrip {
+    height: 40px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 2px 12px;
+    flex: none;
+    gap: 8px;
+  }
+  .tabtrack {
+    height: 36px;
+    background: var(--control);
+    border-radius: 10px;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .tab {
+    height: 28px;
+    border-radius: 6px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--secondary);
+    cursor: default;
+    white-space: nowrap;
+  }
+  .tab:hover { background: var(--row-hover); }
+  .tab.active {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0 10px 0 14px;
+  }
+  .tab .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+  .tab .x {
+    width: 16px; height: 16px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--secondary);
+  }
+  .tab .x:hover { background: var(--row-hover); color: var(--text); }
+
+  .canvas {
+    padding: 16px;
+    overflow: hidden;
+    flex: 1;
+  }
+  .page-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px 24px;
+    min-height: 300px;
+  }
+  .page-kicker {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+  }
+  .page-card p {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--secondary);
+    max-width: 44ch;
+  }
+  .mini-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 13px;
+    width: 100%;
+    max-width: 400px;
+  }
+  .mini-table th, .mini-table td {
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mini-table tr:last-child td { border-bottom: 0; }
+  .mini-table th + th, .mini-table td + td { border-left: 1px solid var(--border); }
+  .mini-table th {
+    background: var(--window);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--secondary);
+  }
+
+  /* ---------- Utility ---------- */
+  .group + .group { border-top: 1px solid var(--border); }
+  .group-body { padding: 4px 12px 12px; }
+  .pane-header.clickable:hover { background: var(--row-hover); }
+  .muted { color: var(--secondary); font-size: 13px; margin: 4px 0 10px; }
+  .field-row { display: flex; gap: 6px; margin-bottom: 8px; }
+  .entry {
+    height: 32px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--view);
+    color: var(--text);
+    padding: 0 8px;
+    font: inherit;
+    font-size: 13px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+  .entry.placeholder { color: var(--secondary); }
+  .entry.focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--view), 0 0 0 3px var(--accent);
+  }
+  .entry.grow { flex: 1; }
+  .btn {
+    height: 32px;
+    border-radius: 6px;
+    border: 0;
+    background: var(--control);
+    color: var(--text);
+    padding: 0 12px;
+    font: inherit;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: default;
+  }
+  .btn:hover { background: var(--control-hover); }
+  .btn:active { background: var(--control-active); }
+  .btn.suggested { background: var(--accent); color: var(--accent-fg); }
+  .btn.suggested:hover { background: var(--accent-hover); }
+  .btn.suggested:active { background: var(--accent-active); }
+  .btn.compact { height: 28px; padding: 0 10px; }
+  .snippet-row {
+    height: 34px;
+    border-radius: 999px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: default;
+  }
+  .snippet-row:hover { background: var(--row-hover); }
+  .snippet-row .meta { margin-left: auto; font-size: 11px; color: var(--secondary); }
+
+  /* ---------- Bottom pane ---------- */
+  .pane-bottom {
+    border-top: 1px solid var(--border);
+    background: var(--window);
+  }
+  .bottom-head {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 2px 12px;
+    gap: 8px;
+  }
+  .bottom-head .tabtrack { height: 36px; background: var(--control); }
+  .bottom-body {
+    padding: 6px 12px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+  .seg {
+    height: 32px;
+    background: var(--control);
+    border-radius: 999px;
+    padding: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .seg-item {
+    height: 28px;
+    border-radius: 999px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--secondary);
+    font-size: 13px;
+    cursor: default;
+  }
+  .seg-item.icon { padding: 0 9px; }
+  .seg-item.active {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0 11px;
+  }
+  .seg-item.icon.active { padding: 0 8px; }
+  .pill-toggle {
+    height: 28px;
+    min-width: 28px;
+    border-radius: 6px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    cursor: default;
+  }
+  .pill-toggle:hover { background: var(--row-hover); }
+  .pill-toggle.checked {
+    background: var(--accent-tint);
+    color: var(--accent);
+  }
+  .field-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .field-inline .label { color: var(--secondary); }
+
+  /* ---------- Status bar ---------- */
+  .statusbar {
+    height: 32px;
+    border-top: 1px solid var(--border);
+    background: var(--window);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--secondary);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .statusbar .grow { flex: 1; }
+  .status-item {
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 6px;
+    border-radius: 4px;
+    cursor: default;
+  }
+  .status-item:hover { background: var(--row-hover); color: var(--text); }
+  .warn-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--warning);
+  }
+
+  @media (max-width: 760px) {
+    .workspace { grid-template-columns: 176px 1fr; }
+    .pane-utility { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bdl-root">
+  <div class="bdl-controls" role="group" aria-label="Mockup controls">
+    <div class="group" role="group" aria-label="Variation">
+      <span class="label">Variation</span>
+      <button class="bdl-btn" data-var="branded" aria-pressed="true">Branded bar</button>
+      <button class="bdl-btn" data-var="neutral" aria-pressed="false">Neutral bar</button>
+      <button class="bdl-btn" data-var="narrow" aria-pressed="false">Narrow window</button>
+    </div>
+    <div class="group" role="group" aria-label="Accent">
+      <span class="label">Accent</span>
+      <button class="bdl-swatch" data-accent="blue" aria-pressed="true" aria-label="Blue accent" style="background:#2F7BE0"></button>
+      <button class="bdl-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal accent" style="background:#0E8C8C"></button>
+      <button class="bdl-swatch" data-accent="indigo" aria-pressed="false" aria-label="Indigo accent" style="background:#5B5BD6"></button>
+      <button class="bdl-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber accent" style="background:#A85C08"></button>
+    </div>
+    <div class="group" role="group" aria-label="Mock theme">
+      <span class="label">Mock theme</span>
+      <button class="bdl-btn" id="themeLight" aria-pressed="true">Light</button>
+      <button class="bdl-btn" id="themeDark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <p class="bdl-note" id="mockNote">Branded bar: bar_bg set to the accent, active tab pill neutral, unsaved dot on accent, sidebar selection in strong accent.</p>
+
+  <div class="mock" id="mock" data-variation="branded" data-theme="light">
+    <!-- Unified title bar / toolbar -->
+    <div class="bar">
+      <button class="barbtn icon bar-pane-toggle checked" title="Show utility pane" aria-label="Show utility pane">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2.75" width="12" height="10.5" rx="1.5"/><path d="M10 2.75v10.5"/></svg>
+      </button>
+      <button class="barbtn icon" title="Menu" aria-label="Menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>
+      </button>
+      <span class="bar-divider"></span>
+      <button class="barbtn" title="Insert figure">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><circle cx="5.5" cy="6" r="1.2"/><path d="M2.5 11.5l3.2-3 2.3 2.1 2.2-2.4 3.3 3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tool-word">Figure</span>
+      </button>
+      <button class="barbtn" title="Insert table">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6.5h12M2 10h12M6 3v10M10.5 3v10"/></svg>
+        <span class="tool-word">Table</span>
+      </button>
+      <button class="barbtn" title="Insert link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.8 9.2a2.7 2.7 0 0 0 3.8 0l2-2a2.7 2.7 0 0 0-3.8-3.8l-.8.8"/><path d="M9.2 6.8a2.7 2.7 0 0 0-3.8 0l-2 2a2.7 2.7 0 0 0 3.8 3.8l.8-.8"/></svg>
+        <span class="tool-word">Link</span>
+      </button>
+      <span class="grow"></span>
+      <div class="bar-switcher" role="group" aria-label="View">
+        <button class="barbtn checked">Design</button>
+        <button class="barbtn">Code</button>
+        <button class="barbtn">Split</button>
+      </div>
+      <div class="caption-group">
+        <button class="caption-btn" aria-label="Minimize"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 5h8"/></svg></button>
+        <button class="caption-btn" aria-label="Maximize"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="1" width="8" height="8" rx=".5"/></svg></button>
+        <button class="caption-btn close" aria-label="Close"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M1.2 1.2l7.6 7.6M8.8 1.2l-7.6 7.6"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Three-column workspace -->
+    <div class="workspace">
+      <!-- Side panel -->
+      <aside class="pane pane-side">
+        <div class="pane-header">
+          <span>Pages</span>
+          <span class="grow"></span>
+          <button class="quiet-icon" aria-label="Add page" title="Add page">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2.5v9M2.5 7h9"/></svg>
+          </button>
+        </div>
+        <div class="side-list">
+          <div class="side-row selected">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h5.5L12.5 5.5v8h-8.5z" stroke-linejoin="round"/><path d="M9.5 2.5v3h3"/></svg>
+            <span>Welcome</span>
+          </div>
+          <div class="side-row">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h5.5L12.5 5.5v8h-8.5z" stroke-linejoin="round"/><path d="M9.5 2.5v3h3"/></svg>
+            <span>Meetings</span>
+          </div>
+          <div class="side-row">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h5.5L12.5 5.5v8h-8.5z" stroke-linejoin="round"/><path d="M9.5 2.5v3h3"/></svg>
+            <span>Layout</span>
+          </div>
+          <div class="side-section">Styles</div>
+          <div class="side-row">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 2.5l4.8 3v5L8 13.5l-4.8-3v-5z"/></svg>
+            <span>Base</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Content view -->
+      <main class="pane pane-content">
+        <div class="tabstrip">
+          <div class="tabtrack" role="tablist" aria-label="Open pages">
+            <div class="tab active" role="tab" aria-selected="true">
+              <span>tables.html</span>
+              <span class="dot" title="Unsaved changes"></span>
+              <span class="x" aria-label="Close">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg>
+              </span>
+            </div>
+            <div class="tab" role="tab" aria-selected="false">
+              <span class="dot" title="Unsaved changes"></span>
+              <span>index.html</span>
+            </div>
+          </div>
+        </div>
+        <div class="canvas">
+          <div class="page-card">
+            <h2 class="page-kicker">Lakeside Rail Club</h2>
+            <p>Welcome aboard. The club meets on the first Tuesday of each month in the old freight depot. Visitors are always welcome, and the coffee is free.</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th>Date</th><th>Topic</th><th>Host</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>March 3</td><td>Weathering freight cars</td><td>Pat</td></tr>
+                <tr><td>April 7</td><td>Track cleaning</td><td>Pat</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- Utility pane -->
+      <aside class="pane pane-utility">
+        <section class="group">
+          <div class="pane-header clickable">
+            <span class="chev"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span>
+            <span>Inspector</span>
+            <span class="detail">&lt;p&gt;</span>
+          </div>
+          <div class="group-body">
+            <p class="muted">No attributes.</p>
+            <div class="field-row">
+              <div class="entry grow placeholder">Name</div>
+              <div class="entry grow placeholder">Value</div>
+            </div>
+            <div class="field-row" style="margin-bottom:0">
+              <div class="entry grow focus">class</div>
+              <div class="entry grow">lede</div>
+            </div>
+            <div style="margin-top:8px"><button class="btn">Add attribute</button></div>
+          </div>
+        </section>
+        <section class="group">
+          <div class="pane-header clickable">
+            <span class="chev"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span>
+            <span>Styles</span>
+          </div>
+          <div class="group-body">
+            <p class="muted" style="margin-bottom:0">No rule in the page's stylesheets styles this element.</p>
+          </div>
+        </section>
+        <section class="group">
+          <div class="pane-header clickable">
+            <span class="chev"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span>
+            <span>Snippets</span>
+          </div>
+          <div class="group-body" style="padding-top:2px">
+            <div class="snippet-row"><span>Section</span><span class="meta">block</span></div>
+            <div class="snippet-row"><span>Navigation</span><span class="meta">nav</span></div>
+            <div class="snippet-row"><span>Figure</span><span class="meta">figure</span></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Bottom pane -->
+    <section class="pane pane-bottom">
+      <div class="bottom-head">
+        <div class="tabtrack" role="tablist" aria-label="Bottom pane">
+          <div class="tab active" role="tab" aria-selected="true">Properties</div>
+          <div class="tab" role="tab" aria-selected="false">Log</div>
+        </div>
+        <span class="grow" style="flex:1"></span>
+        <button class="quiet-icon" aria-label="Collapse pane" title="Collapse pane">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l3-3 3 3"/></svg>
+        </button>
+      </div>
+      <div class="bottom-body">
+        <button class="btn" style="justify-content:space-between;min-width:150px">
+          <span>Paragraph</span>
+          <span class="chev"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span>
+        </button>
+        <button class="pill-toggle checked" aria-pressed="true" title="Bold"><strong>B</strong></button>
+        <button class="pill-toggle" aria-pressed="false" title="Italic"><em>I</em></button>
+        <div class="seg" role="group" aria-label="Alignment">
+          <div class="seg-item icon" title="Align left"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 3.5h10M2 7h7M2 10.5h9"/></svg></div>
+          <div class="seg-item icon active" title="Align center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 3.5h10M3.5 7h7M2.5 10.5h9"/></svg></div>
+          <div class="seg-item icon" title="Align right"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 3.5h10M5 7h7M3 10.5h9"/></svg></div>
+        </div>
+        <span class="field-inline" style="margin-left:auto">
+          <span class="label">Link</span>
+          <span class="entry" style="width:170px">https://lakeside.example/</span>
+        </span>
+        <span class="field-inline">
+          <span class="label">Target</span>
+          <button class="btn" style="min-width:110px;justify-content:space-between">
+            <span>New tab</span>
+            <span class="chev"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span>
+          </button>
+        </span>
+      </div>
+    </section>
+
+    <!-- Status bar -->
+    <div class="statusbar">
+      <span class="status-item">Opened tables.html.</span>
+      <span class="grow"></span>
+      <span class="status-item"><span class="warn-dot"></span>2 warnings</span>
+      <span class="status-item">html &rsaquo; body &rsaquo; p</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var mock = document.getElementById('mock');
+  var note = document.getElementById('mockNote');
+  var accents = {
+    blue:   { base: '#2F7BE0', hl: '#2568C7', ha: '#1D57AB', dh: '#4A8FE9', da: '#63A2F2', fg: '#FFFFFF' },
+    teal:   { base: '#0E8C8C', hl: '#0B7575', ha: '#096060', dh: '#23A6A6', da: '#3CBCBC', fg: '#FFFFFF' },
+    indigo: { base: '#5B5BD6', hl: '#4A4AB8', ha: '#3B3B99', dh: '#7272E3', da: '#8C8CF0', fg: '#FFFFFF' },
+    amber:  { base: '#A85C08', hl: '#8F4D05', ha: '#753F04', dh: '#C4731A', da: '#D98530', fg: '#FFFFFF' }
+  };
+  var notes = {
+    branded: 'Branded bar: bar_bg set to the accent, active tab neutral, unsaved dot on accent, sidebar selection in strong accent.',
+    neutral: 'Neutral bar: default bar_bg distinct from window, bar_fg flips to dark text on light. Accent stays in controls, tabs, and selection.',
+    narrow: 'Narrow window: utility pane hidden, pane toggle shown checked in the bar. Side panel and controls compress.'
+  };
+  var currentAccent = 'blue';
+  var currentTheme = 'light';
+
+  function applyAccent() {
+    var a = accents[currentAccent];
+    mock.style.setProperty('--accent', a.base);
+    if (currentTheme === 'light') {
+      mock.style.setProperty('--accent-hover', a.hl);
+      mock.style.setProperty('--accent-active', a.ha);
+    } else {
+      mock.style.setProperty('--accent-hover', a.dh);
+      mock.style.setProperty('--accent-active', a.da);
+    }
+    mock.style.setProperty('--accent-fg', a.fg);
+  }
+
+  document.querySelectorAll('.bdl-btn[data-var]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-var');
+      mock.setAttribute('data-variation', v);
+      note.textContent = notes[v];
+      document.querySelectorAll('.bdl-btn[data-var]').forEach(function (o) {
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+    });
+  });
+
+  document.querySelectorAll('.bdl-swatch').forEach(function (b) {
+    b.addEventListener('click', function () {
+      currentAccent = b.getAttribute('data-accent');
+      applyAccent();
+      document.querySelectorAll('.bdl-swatch').forEach(function (o) {
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+    });
+  });
+
+  var lightBtn = document.getElementById('themeLight');
+  var darkBtn = document.getElementById('themeDark');
+  function setTheme(t) {
+    currentTheme = t;
+    mock.setAttribute('data-theme', t);
+    lightBtn.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+    darkBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    applyAccent();
+  }
+  lightBtn.addEventListener('click', function () { setTheme('light'); });
+  darkBtn.addEventListener('click', function () { setTheme('dark'); });
+
+  applyAccent();
+})();
+</script>
+</body>
+</html>
