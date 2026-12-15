@@ -50,7 +50,7 @@ that inspired it.
 
 ## Design Language
 
-The design language is written in [docs/design-language.md](docs/design-language.md): named color roles, token
+The design language is written in [docs/README.md](docs/README.md): named color roles, token
 scales, window anatomy, and components. Changes to the language go there first.
 
 - Use a named role or token, never a raw color or ad-hoc size.
@@ -72,7 +72,7 @@ accents against the token definitions.
 
 ## Keeping Docs Current
 
-- When a design decision changes, update [docs/design-language.md](docs/design-language.md) and the matching state
+- When a design decision changes, update [docs/README.md](docs/README.md) and the matching state
   in [docs/mockup.html](docs/mockup.html) together.
 - Docs are for someone outside the project: spell out roles, tokens, and rules rather than pointing at examples.
 - Keep the Credits section to one attribution per source; don't repeat inspiration throughout other sections.

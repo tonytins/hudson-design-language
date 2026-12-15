@@ -1,13 +1,8 @@
-# Hudson
+# Hudson Design Language
 
 A cross-platform desktop design language for thin, tool-like applications: one window, a unified title bar and
 toolbar, a side panel, a utility pane, and a status bar. It defines named color roles, a fixed token scale, and a
 small component set. Applications reference roles and tokens, never raw colors or ad-hoc sizes.
-
-Structure and selection shapes follow the Linux desktop's libadwaita conventions, interaction states and motion
-follow Windows design conventions, and hierarchy and restraint follow Apple's. Those sources split by job: GNOME
-provides the backbone of surfaces, color roles, panes and rows; Fluent provides states, elevation and motion;
-Apple provides typography, spacing rhythm and the decision to leave things out.
 
 ## Color roles
 
